@@ -32,4 +32,4 @@ D:\Program Files\Java\jdk1.8\jdk1.8.0_192   Program Files目录就存在这个�
 
 **具体描述：** agent启动成功但是录制不到数据
 **解决办法：** 1、先确保agent是否启动成功，查看任务执行列表agent状态是否在线。  2、如果在线查看任务模板里面是否配置了要采集的接口，最直接点可以填写.*，录制所有流量。 
- 3、自行debug。如果是HTTP接口，debug 下 HttpStandaloneListener sample这个方法，看看流量是否被采样了。
+ 3、自行debug。如果是HTTP接口，debug 下 HttpStandaloneListener sample这个方法，采样的逻辑在这里，看看流量是否被采样了。4、如果被采样debug HttpStandaloneListener  on finish方法，这里最终将流量上报给服务端。查看这里是否有异常。
