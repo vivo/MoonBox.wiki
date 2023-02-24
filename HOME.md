@@ -11,3 +11,14 @@ D:\Program Files\Java\jdk1.8\jdk1.8.0_192   Program Files目录就存在这个�
 
 **解决办法：** 反编译sandbox-stable-bin.tar这个文件，找到SandboxClassLoader这个类，去掉loadFromBizClassLoader这个方法，然后重新打个tar包。sandbox打包tar包执行sandbox-packages.sh就能输出。
 
+### 2、任务启动控制台持续输出异常：transform method call failed at JPLISAgent.c line:844
+ 
+**具体描述：** 个别人遇到本地启动持续输出异常：transform method call failed at JPLISAgent.c line:844，agent启动失败
+
+**解决办法：** 反编译sandbox-stable-bin.tar这个文件，找到SandboxClassLoader这个类，去掉loadFromBizClassLoader这个方法，然后重新打个tar包。sandbox打包tar包执行sandbox-packages.sh就能输出。
+
+
+### 3、执行远程任务脚本的时候，有很多机器没有安装dos2unix命令，启动任务报错
+
+**具体描述：** 执行远程任务脚本的时候，有很多机器没有安装dos2unix命令
+**解决办法：** 1、机器安装dos2unix命令。2、试试直接去掉dos2unix这个命令看看能不能启动 。 
