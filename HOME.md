@@ -39,4 +39,3 @@ D:\Program Files\Java\jdk1.8\jdk1.8.0_192   Program Files目录就存在这个�
 **具体描述：** 前端编译构建失败，例如像出现checking for Python executable "Python2" in the PATH
 **解决办法：** 1、先查看下自己的node版本，是否是官方指定的建议12.10.0，如果版本高依赖了一些组件可能编译不过去。2、如果本地没问题运行了npm run build这种命令控制台有报错但是dist目录生成了，这种不影响，这个报错是gulp低版本的问题，后面我们升级一下。
 
-
