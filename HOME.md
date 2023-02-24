@@ -7,6 +7,7 @@ D:\Program Files\Java\jdk1.8\jdk1.8.0_192   Program Files目录就存在这个�
 
 ### 2、任务启动控制台持续输出异常：transform method call failed at JPLISAgent.c line:844
  
-**具体描述：** 本地启动持续输出异常：transform method call failed at JPLISAgent.c line:844
+**具体描述：** 个别人遇到本地启动持续输出异常：transform method call failed at JPLISAgent.c line:844，agent启动失败
 
-**解决办法：** 1、修改jdk安装路径，不要包括空格
+**解决办法：** 反编译sandbox-stable-bin.tar这个文件，找到SandboxClassLoader这个类，去掉loadFromBizClassLoader这个方法，然后重新打个tar包。sandbox打包tar包执行sandbox-packages.sh就能输出。
+
