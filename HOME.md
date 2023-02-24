@@ -4,3 +4,6 @@
 D:\Program Files\Java\jdk1.8\jdk1.8.0_192   Program Files目录就存在这个问题。
 
 **解决办法：** 1、修改jdk安装路径，不要包括空格
+
+### 2、任务启动控制台持续输出异常：transform method call failed at JPLISAgent.c line:844
+ 
