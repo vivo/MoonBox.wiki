@@ -11,29 +11,29 @@ D:\Program Files\Java\jdk1.8\jdk1.8.0_192   Program Files目录就存在这个�
 
 **解决办法：** 反编译sandbox-stable-bin.tar这个文件，找到SandboxClassLoader这个类，去掉loadFromBizClassLoader这个方法，然后重新打个tar包。sandbox打包tar包执行sandbox-packages.sh就能输出。
 
-### 2、任务启动控制台持续输出异常：transform method call failed at JPLISAgent.c line:844
+### 3、任务启动控制台持续输出异常：transform method call failed at JPLISAgent.c line:844
  
 **具体描述：** 个别人遇到本地启动持续输出异常：transform method call failed at JPLISAgent.c line:844，agent启动失败
 
 **解决办法：** 反编译sandbox-stable-bin.tar这个文件，找到SandboxClassLoader这个类，去掉loadFromBizClassLoader这个方法，然后重新打个tar包。sandbox打包tar包执行sandbox-packages.sh就能输出。
 
 
-### 3、执行远程任务脚本的时候，有很多机器没有安装dos2unix命令，启动任务报错
+### 4、执行远程任务脚本的时候，有很多机器没有安装dos2unix命令，启动任务报错
 
 **具体描述：** 执行远程任务脚本的时候，有很多机器没有安装dos2unix命令
 **解决办法：** 1、机器安装dos2unix命令。2、试试直接去掉dos2unix这个命令看看能不能启动 。 
 
-### 4、前端启动任务后agent状态一直是离线
+### 5、前端启动任务后agent状态一直是离线
 
 **具体描述：** 前端启动任务后agent状态一直是离线，可能是下面几种可能
 **解决办法：** 1、查看下上报的任务心跳行编码是否能对不，相关逻辑在MoonboxHeartbeatTask类里面，一个进程只能同时存在一个任务，先排查是否有其他任务在线关闭下。 2、在控制台日志里面查看下任务是否启动报错，如果有报错需要排查下。
 
-### 4、前端启动任务后agent状态一直是离线
+### 6、前端启动任务后agent状态一直是离线
 
 **具体描述：** 前端启动任务后agent状态一直是离线，可能是下面几种可能
 **解决办法：** 1、查看下上报的任务心跳行编码是否能对不，相关逻辑在MoonboxHeartbeatTask类里面，一个进程只能同时存在一个任务，先排查是否有其他任务在线关闭下。 2、在控制台日志里面查看下任务是否启动报错，如果有报错需要排查下。
 
-### 5、agent启动成功但是录制不到数据
+### 7、agent启动成功但是录制不到数据
 
 **具体描述：** agent启动成功但是录制不到数据
 **解决办法：** 1、先确保agent是否启动成功，查看任务执行列表agent状态是否在线。  2、如果在线查看任务模板里面是否配置了要采集的接口，最直接点可以填写.*，录制所有流量。 
