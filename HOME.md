@@ -15,8 +15,7 @@ D:\Program Files\Java\jdk1.8\jdk1.8.0_192   Program Files目录就存在这个�
 
 **问题描述：** 在创建录制任务模板的时候需要填写应用名称，这个应用名称到底应该填写什么？
 
-**问题解答：** 这个应用名称是你要录制的应用名(这里假设你的应用名是my_app)，你在前端这里就要填写my_app。my_app应用启动进程jvm参数上面也同样要包括这个my_app标识。我们任务启动的时候首先会执行ps- aux  | gerep java | grep my_app 获取到my_app进程id，然后将agent attach到这个进程上面去。如果我要录制my_app应用，下面是我jvm启动参数:
-jvm启动参数：14976 MoonBoxApplication -agentlib:jdwp=transport=dt_socket,address=127.0.0.1:57350,suspend=y,server=n -Dapp.id=my_app
+**问题解答：** 这个应用名称是你要录制的应用名(这里假设你的应用名是my_app)，你在前端这里就要填写my_app。my_app应用启动进程jvm参数上面也同样要包括这个my_app标识,例如你的进程jps -v可能得到这样的结果 14976 MoonBoxApplication -agentlib:jdwp=transport=dt_socket,address=127.0.0.1:57350,suspend=y,server=n -Dapp.id=my_app。我们任务启动的时候首先会执行ps- aux  | gerep java | grep my_app 获取到my_app进程14976，然后将agent attach到这个进程上面去。
 
 ### 4、执行远程任务脚本的时候，有很多机器没有安装dos2unix命令，启动任务报错
 
