@@ -11,11 +11,10 @@ D:\Program Files\Java\jdk1.8\jdk1.8.0_192   Program Files目录就存在这个�
 
 **解决办法：** 反编译sandbox-stable-bin.tar这个文件，找到SandboxClassLoader这个类，去掉loadFromBizClassLoader这个方法，然后重新打个tar包。sandbox打包tar包执行sandbox-packages.sh就能输出。
 
-### 3、任务启动控制台持续输出异常：transform method call failed at JPLISAgent.c line:844
- 
-**具体描述：** 个别人遇到本地启动持续输出异常：transform method call failed at JPLISAgent.c line:844，agent启动失败
+### 3、启动jvm参数要包括应用标识这句话怎么理解？
 
-**解决办法：** 反编译sandbox-stable-bin.tar这个文件，找到SandboxClassLoader这个类，去掉loadFromBizClassLoader这个方法，然后重新打个tar包。sandbox打包tar包执行sandbox-packages.sh就能输出。
+**问题描述：** 在创建录制任务模板的时候需要填写应用名称，这个应用名称到底应该填写什么？
+**问题解答：** 这个应用名称是你要录制的应用名(这里假设你的应用名是my_app)，你在前端这里就要填写my_app。my_app应用启动进程jvm参数上面也同样要包括这个my_app标识。我们任务启动的时候首先会执行ps- aux  | gerep java | grep my_app 获取到my_app进程id，然后将agent attach到这个进程上面去。
 
 
 ### 4、执行远程任务脚本的时候，有很多机器没有安装dos2unix命令，启动任务报错
